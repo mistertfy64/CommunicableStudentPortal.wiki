@@ -8,9 +8,25 @@ All API requests start with your domain name (where CommunicableStudentPortal is
 # Endpoints
 ## Users
 ### Getting a User's Information
-`GET /users/:id`
+`GET /users/:userID`
 
 Parameters:
 
+`userID`: `String` (Required) - The User ID of the user to look up.
+
+Body Parameters:
+
 `safe`: `Boolean` (Required) - Whether to **NOT** include the user's sensitive information, including but not limited to: password (hashed), email address, session tokens.
 
+### Adding or Changing a User's Stat
+`PUT /users/:userID/statistics/:key`
+
+Parameters:
+
+`userID`: `String` (Required) - The User ID of the user to modify a stat of.
+
+`key`: `String` (Required) - The stat to modify. If the stat doesnt exist, it will be created.
+
+Body Parameters:
+
+`value`: `String` (Required) - The new value of `key` of the user to modify.
